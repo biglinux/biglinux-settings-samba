@@ -1,0 +1,18 @@
+# Maintainer: Bruno Goncalves <bigbruno@gmail.com>
+
+pkgname=biglinux-settings-samba
+pkgver=$(date +%y.%m.%d)
+pkgrel=$(date +%H%M)
+pkgdesc="BigLinux's Samba setup: folders shared from the file manager, Samba started only for them"
+arch=('any')
+url="https://github.com/biglinux/biglinux-settings-samba"
+license=('GPL-2.0-or-later')
+depends=('bash' 'samba' 'polkit')
+install=biglinux-settings-samba.install
+makedepends=('git')
+source=("git+https://github.com/biglinux/biglinux-settings-samba.git")
+md5sums=('SKIP')
+
+package() {
+	cp -R "${srcdir}/biglinux-settings-samba/biglinux-settings-samba/." "${pkgdir}/"
+}

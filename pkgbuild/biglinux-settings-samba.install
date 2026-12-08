@@ -1,0 +1,16 @@
+post_install() {
+    # A new system gets this package's smb.conf; one already installed keeps
+    # its own, a symbolic link included, and no later version changes either.
+    if [[ ! -e /etc/samba/smb.conf && ! -L /etc/samba/smb.conf ]]; then
+        install -D -m 644 /usr/share/biglinux-settings-samba/smb.conf /etc/samba/smb.conf
+    fi
+}
+
+pre_remove() {
+    # Samba served the shared folders through the path unit: with the unit
+    # gone it serves them from boot, as samba's own package does.
+    if systemctl is-enabled --quiet biglinux-samba-shares.path; then
+        systemctl enable smb.service nmb.service || true
+    fi
+    systemctl disable biglinux-samba-shares.path || true
+}

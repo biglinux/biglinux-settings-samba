@@ -1,0 +1,10 @@
+[Unit]
+Description=Start Samba when a folder is shared
+
+[Path]
+# net writes a share as :tmp* first, then renames it to the share's name.
+PathExistsGlob=/var/lib/samba/usershare/[!:]*
+Unit=biglinux-samba-shares.target
+
+[Install]
+WantedBy=multi-user.target

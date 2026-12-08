@@ -1,0 +1,4 @@
+[Unit]
+Description=Samba serving the shared folders
+# nmb answers for the computer's name on the network.
+Wants=smb.service nmb.service
